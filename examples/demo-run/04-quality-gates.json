@@ -1,0 +1,192 @@
+{
+  "run_id": "demo-run",
+  "stage": "all",
+  "checked_at": "2026-12-14T07:37:45Z",
+  "overall": "pass",
+  "downstream_allowed": true,
+  "gates": [
+    {
+      "id": "QG1",
+      "name": "Requirement review",
+      "status": "pass",
+      "checks": [
+        {
+          "check": "соответствие JSON Schema",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "ID требований и проблем уникальны",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "проблемы ссылаются на существующие требования",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "снимок требований сохранён",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "run_id совпадает с каталогом запуска",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "источник в ревью совпадает с метаданными снимка",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "статусы требований выведены из проблем",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "нетестируемое требование имеет проблему",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "счётчики summary совпадают с содержимым",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "вердикт соответствует критичности проблем",
+          "status": "pass",
+          "details": []
+        }
+      ]
+    },
+    {
+      "id": "QG2",
+      "name": "Task design",
+      "status": "pass",
+      "checks": [
+        {
+          "check": "соответствие JSON Schema",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "артефакт построен на ревью этого запуска",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "ID задач уникальны",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "связи между задачами корректны",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "задачи ссылаются только на допущенные требования",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "у каждой задачи есть критерии приёмки и трассировка",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "каждое допущенное требование есть в coverage ровно один раз",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "coverage подтверждается содержимым задач",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "открытые вопросы major перенесены в задачи",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "счётчики summary совпадают с содержимым",
+          "status": "pass",
+          "details": []
+        }
+      ]
+    },
+    {
+      "id": "QG3",
+      "name": "Test design",
+      "status": "pass",
+      "checks": [
+        {
+          "check": "соответствие JSON Schema",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "артефакт построен на ревью этого запуска",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "ID и названия кейсов уникальны",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "кейсы и сьюты связаны корректно",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "кейсы ссылаются на допущенные требования и существующие проблемы",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "каждое допущенное требование есть в coverage ровно один раз",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "позитивные, негативные и граничные сценарии есть или обоснованно неприменимы",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "счётчики summary совпадают с содержимым",
+          "status": "pass",
+          "details": []
+        }
+      ]
+    },
+    {
+      "id": "QG4",
+      "name": "Cross-check",
+      "status": "pass",
+      "checks": [
+        {
+          "check": "единый run_id во всех артефактах",
+          "status": "pass",
+          "details": []
+        },
+        {
+          "check": "покрытие задачами и тестами согласовано",
+          "status": "pass",
+          "details": []
+        }
+      ]
+    }
+  ],
+  "artifact_sha256": {
+    "01-requirement-review.json": "986babab4d99cf25267256c77869c1301a9ad03d677f96d26a91e831457affb0",
+    "02-task-design.json": "57efd95f4527652ba790ae923d8a88e5fe6ead6c7afe535a3f98d42b4b4242ec",
+    "03-test-design.json": "c1f8bcc63229b36fd9320b80ded65202bc926125743fd9260f6d7ee7537689d8"
+  }
+}

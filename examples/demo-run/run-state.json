@@ -1,0 +1,248 @@
+{
+  "run_id": "demo-run",
+  "created_at": "2026-12-14T07:37:44Z",
+  "status": "SUCCESS",
+  "params": {
+    "requirements_source": "65537",
+    "jira_project": "DEMO",
+    "qase_project": "DEMO",
+    "publish": "after_approval",
+    "project_conventions": null
+  },
+  "stages": {
+    "preflight": {
+      "agent": "qa-orchestrator",
+      "status": "done",
+      "attempts": 1,
+      "fix_cycles": 0,
+      "note": null,
+      "updated_at": "2026-12-14T07:37:44Z"
+    },
+    "requirement_review": {
+      "agent": "requirement-reviewer",
+      "status": "done",
+      "attempts": 1,
+      "fix_cycles": 0,
+      "note": "артефакт из образца tests/fixtures (LLM-агент на стенде не запускался)",
+      "updated_at": "2026-12-14T07:37:44Z"
+    },
+    "qg1": {
+      "agent": "qa-orchestrator",
+      "status": "done",
+      "attempts": 1,
+      "fix_cycles": 0,
+      "note": null,
+      "updated_at": "2026-12-14T07:37:44Z"
+    },
+    "task_design": {
+      "agent": "task-designer",
+      "status": "done",
+      "attempts": 1,
+      "fix_cycles": 0,
+      "note": "артефакт из образца tests/fixtures (LLM-агент на стенде не запускался)",
+      "updated_at": "2026-12-14T07:37:44Z"
+    },
+    "test_design": {
+      "agent": "test-designer",
+      "status": "done",
+      "attempts": 1,
+      "fix_cycles": 0,
+      "note": "артефакт из образца tests/fixtures (LLM-агент на стенде не запускался)",
+      "updated_at": "2026-12-14T07:37:44Z"
+    },
+    "qg_design": {
+      "agent": "qa-orchestrator",
+      "status": "done",
+      "attempts": 1,
+      "fix_cycles": 0,
+      "note": null,
+      "updated_at": "2026-12-14T07:37:45Z"
+    },
+    "report": {
+      "agent": "qa-orchestrator",
+      "status": "done",
+      "attempts": 1,
+      "fix_cycles": 0,
+      "note": null,
+      "updated_at": "2026-12-14T07:37:45Z"
+    },
+    "approval": {
+      "agent": "human",
+      "status": "done",
+      "attempts": 0,
+      "fix_cycles": 0,
+      "note": "approve (demo-stand)",
+      "updated_at": "2026-12-14T07:37:45Z"
+    },
+    "publish_jira": {
+      "agent": "task-designer",
+      "status": "done",
+      "attempts": 1,
+      "fix_cycles": 0,
+      "note": "журнал: success",
+      "updated_at": "2026-12-14T07:37:45Z"
+    },
+    "publish_qase": {
+      "agent": "test-designer",
+      "status": "done",
+      "attempts": 1,
+      "fix_cycles": 0,
+      "note": "журнал: success",
+      "updated_at": "2026-12-14T07:37:45Z"
+    },
+    "final_report": {
+      "agent": "qa-orchestrator",
+      "status": "done",
+      "attempts": 1,
+      "fix_cycles": 0,
+      "note": null,
+      "updated_at": "2026-12-14T07:37:45Z"
+    }
+  },
+  "decisions": [
+    {
+      "type": "publication",
+      "decision": "approve",
+      "by": "demo-stand",
+      "at": "2026-12-14T07:37:45Z",
+      "note": "решение записано скриптом демо-прогона"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-14T07:37:44Z",
+      "stage": "preflight",
+      "status": "done",
+      "note": "каталог и State созданы"
+    },
+    {
+      "at": "2026-12-14T07:37:44Z",
+      "stage": "requirement_review",
+      "status": "in_progress",
+      "note": null
+    },
+    {
+      "at": "2026-12-14T07:37:44Z",
+      "stage": "requirement_review",
+      "status": "done",
+      "note": "артефакт из образца tests/fixtures (LLM-агент на стенде не запускался)"
+    },
+    {
+      "at": "2026-12-14T07:37:44Z",
+      "stage": "qg1",
+      "status": "in_progress",
+      "note": null
+    },
+    {
+      "at": "2026-12-14T07:37:44Z",
+      "stage": "qg1",
+      "status": "done",
+      "note": null
+    },
+    {
+      "at": "2026-12-14T07:37:44Z",
+      "stage": "task_design",
+      "status": "in_progress",
+      "note": null
+    },
+    {
+      "at": "2026-12-14T07:37:44Z",
+      "stage": "task_design",
+      "status": "done",
+      "note": "артефакт из образца tests/fixtures (LLM-агент на стенде не запускался)"
+    },
+    {
+      "at": "2026-12-14T07:37:44Z",
+      "stage": "test_design",
+      "status": "in_progress",
+      "note": null
+    },
+    {
+      "at": "2026-12-14T07:37:44Z",
+      "stage": "test_design",
+      "status": "done",
+      "note": "артефакт из образца tests/fixtures (LLM-агент на стенде не запускался)"
+    },
+    {
+      "at": "2026-12-14T07:37:45Z",
+      "stage": "qg_design",
+      "status": "in_progress",
+      "note": null
+    },
+    {
+      "at": "2026-12-14T07:37:45Z",
+      "stage": "qg_design",
+      "status": "done",
+      "note": null
+    },
+    {
+      "at": "2026-12-14T07:37:45Z",
+      "stage": "report",
+      "status": "in_progress",
+      "note": null
+    },
+    {
+      "at": "2026-12-14T07:37:45Z",
+      "stage": "report",
+      "status": "done",
+      "note": null
+    },
+    {
+      "at": "2026-12-14T07:37:45Z",
+      "stage": "approval",
+      "status": "waiting_human",
+      "note": null
+    },
+    {
+      "at": "2026-12-14T07:37:45Z",
+      "stage": "decision",
+      "status": "approve",
+      "note": "publication by demo-stand"
+    },
+    {
+      "at": "2026-12-14T07:37:45Z",
+      "stage": "publish_jira",
+      "status": "in_progress",
+      "note": null
+    },
+    {
+      "at": "2026-12-14T07:37:45Z",
+      "stage": "publish_jira",
+      "status": "done",
+      "note": "журнал: success"
+    },
+    {
+      "at": "2026-12-14T07:37:45Z",
+      "stage": "publish_qase",
+      "status": "in_progress",
+      "note": null
+    },
+    {
+      "at": "2026-12-14T07:37:45Z",
+      "stage": "publish_qase",
+      "status": "done",
+      "note": "журнал: success"
+    },
+    {
+      "at": "2026-12-14T07:37:45Z",
+      "stage": "final_report",
+      "status": "in_progress",
+      "note": null
+    },
+    {
+      "at": "2026-12-14T07:37:45Z",
+      "stage": "final",
+      "status": "SUCCESS",
+      "note": "демо-прогон на тестовом стенде"
+    },
+    {
+      "at": "2026-12-14T07:37:45Z",
+      "stage": "final_report",
+      "status": "done",
+      "note": null
+    }
+  ],
+  "updated_at": "2026-12-14T07:37:45Z",
+  "finished_at": "2026-12-14T07:37:45Z",
+  "final_note": "демо-прогон на тестовом стенде"
+}

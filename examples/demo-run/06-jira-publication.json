@@ -1,0 +1,85 @@
+{
+  "system": "jira",
+  "run_id": "demo-run",
+  "project": "DEMO",
+  "base_url": "http://127.0.0.1:41295",
+  "items": {
+    "TASK-001": {
+      "local_id": "TASK-001",
+      "summary": "Восстановление пароля по email",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "key": "DEMO-1",
+      "url": "http://127.0.0.1:41295/browse/DEMO-1"
+    },
+    "TASK-002": {
+      "local_id": "TASK-002",
+      "summary": "Запросить восстановление пароля с экрана входа",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "key": "DEMO-2",
+      "url": "http://127.0.0.1:41295/browse/DEMO-2"
+    },
+    "TASK-003": {
+      "local_id": "TASK-003",
+      "summary": "Задать новый пароль по ссылке из письма",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "existing",
+      "key": "DEMO-3",
+      "url": "http://127.0.0.1:41295/browse/DEMO-3"
+    },
+    "TASK-004": {
+      "local_id": "TASK-004",
+      "summary": "Завершить активные сессии после смены пароля",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "key": "DEMO-4",
+      "url": "http://127.0.0.1:41295/browse/DEMO-4"
+    },
+    "TASK-005": {
+      "local_id": "TASK-005",
+      "summary": "Ограничить количество запросов восстановления пароля",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "key": "DEMO-5",
+      "url": "http://127.0.0.1:41295/browse/DEMO-5"
+    }
+  },
+  "links": [
+    {
+      "from": "TASK-003",
+      "to": "TASK-002",
+      "type": "Blocks",
+      "meaning": "TASK-002 blocks TASK-003",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "direction_verified": true,
+      "warning": null
+    },
+    {
+      "from": "TASK-004",
+      "to": "TASK-003",
+      "type": "Blocks",
+      "meaning": "TASK-003 blocks TASK-004",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "direction_verified": true,
+      "warning": null
+    },
+    {
+      "from": "TASK-005",
+      "to": "TASK-002",
+      "type": "Blocks",
+      "meaning": "TASK-002 blocks TASK-005",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "direction_verified": true,
+      "warning": null
+    }
+  ],
+  "approved_by": "demo-stand",
+  "approved_at": "2026-12-14T07:37:45Z",
+  "started_at": "2026-12-14T07:37:45Z",
+  "status": "success",
+  "finished_at": "2026-12-14T07:37:45Z"
+}

@@ -1,0 +1,577 @@
+{
+  "artifact": "test-design",
+  "contract_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "run_id": "demo-run",
+  "created_at": "2026-12-07T10:05:00Z",
+  "input_artifact": {
+    "artifact": "requirement-review",
+    "contract_version": "1.0.0",
+    "run_id": "demo-run"
+  },
+  "target": {
+    "system": "qase",
+    "project": "DEMO"
+  },
+  "assumptions": [
+    "Структура сьютов проекта не передана: создана собственная структура."
+  ],
+  "suites": [
+    {
+      "id": "SUITE-01",
+      "title": "Восстановление пароля",
+      "parent_id": null
+    },
+    {
+      "id": "SUITE-02",
+      "title": "Запрос восстановления",
+      "parent_id": "SUITE-01"
+    },
+    {
+      "id": "SUITE-03",
+      "title": "Сброс пароля по ссылке",
+      "parent_id": "SUITE-01"
+    },
+    {
+      "id": "SUITE-04",
+      "title": "Сессии после смены пароля",
+      "parent_id": "SUITE-01"
+    },
+    {
+      "id": "SUITE-05",
+      "title": "Ограничение числа запросов",
+      "parent_id": "SUITE-01"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "suite_id": "SUITE-02",
+      "title": "Переход к форме восстановления с экрана входа",
+      "type": "positive",
+      "technique": "use_case",
+      "priority": "high",
+      "status": "ready",
+      "preconditions": [
+        "Пользователь не авторизован",
+        "Открыт экран входа"
+      ],
+      "steps": [
+        {
+          "action": "Нажать ссылку «Забыли пароль?»",
+          "expected_result": "Открыта форма восстановления пароля"
+        }
+      ],
+      "test_data": "",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "open_issue_ids": []
+    },
+    {
+      "id": "TC-002",
+      "suite_id": "SUITE-02",
+      "title": "Отправка письма на зарегистрированный email",
+      "type": "positive",
+      "technique": "equivalence_partitioning",
+      "priority": "high",
+      "status": "ready",
+      "preconditions": [
+        "Существует учётная запись с тестовым email",
+        "Открыта форма восстановления"
+      ],
+      "steps": [
+        {
+          "action": "Ввести зарегистрированный email и отправить форму",
+          "expected_result": "Форма принята"
+        },
+        {
+          "action": "Проверить почтовый ящик тестового адреса",
+          "expected_result": "Получено письмо со ссылкой для сброса пароля"
+        }
+      ],
+      "test_data": "email: зарегистрированный тестовый адрес",
+      "requirement_ids": [
+        "REQ-002"
+      ],
+      "open_issue_ids": []
+    },
+    {
+      "id": "TC-003",
+      "suite_id": "SUITE-02",
+      "title": "Запрос восстановления для незарегистрированного email",
+      "type": "negative",
+      "technique": "equivalence_partitioning",
+      "priority": "high",
+      "status": "needs_clarification",
+      "preconditions": [
+        "Учётной записи с тестовым email не существует",
+        "Открыта форма восстановления"
+      ],
+      "steps": [
+        {
+          "action": "Ввести незарегистрированный email и отправить форму",
+          "expected_result": "Требуется уточнение (ISS-001): что видит пользователь"
+        },
+        {
+          "action": "Проверить почтовый ящик тестового адреса",
+          "expected_result": "Письмо со ссылкой для сброса не получено"
+        }
+      ],
+      "test_data": "email: корректный по формату адрес без учётной записи",
+      "requirement_ids": [
+        "REQ-002"
+      ],
+      "open_issue_ids": [
+        "ISS-001"
+      ]
+    },
+    {
+      "id": "TC-004",
+      "suite_id": "SUITE-03",
+      "title": "Смена пароля по действующей ссылке",
+      "type": "positive",
+      "technique": "use_case",
+      "priority": "high",
+      "status": "ready",
+      "preconditions": [
+        "Получено письмо со ссылкой для сброса",
+        "Ссылка не использовалась"
+      ],
+      "steps": [
+        {
+          "action": "Перейти по ссылке через 5 минут после получения",
+          "expected_result": "Открыта форма ввода нового пароля"
+        },
+        {
+          "action": "Ввести пароль по правилам и подтвердить",
+          "expected_result": "Пароль изменён"
+        },
+        {
+          "action": "Войти с новым паролем",
+          "expected_result": "Вход выполнен"
+        }
+      ],
+      "test_data": "пароль: Passw0rdTest",
+      "requirement_ids": [
+        "REQ-003"
+      ],
+      "open_issue_ids": []
+    },
+    {
+      "id": "TC-005",
+      "suite_id": "SUITE-03",
+      "title": "Ссылка действует на 29-й минуте",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "priority": "medium",
+      "status": "ready",
+      "preconditions": [
+        "Получено письмо со ссылкой для сброса",
+        "Ссылка не использовалась"
+      ],
+      "steps": [
+        {
+          "action": "Перейти по ссылке через 29 минут после её выдачи",
+          "expected_result": "Открыта форма ввода нового пароля"
+        }
+      ],
+      "test_data": "время с момента выдачи ссылки: 29 минут",
+      "requirement_ids": [
+        "REQ-003"
+      ],
+      "open_issue_ids": []
+    },
+    {
+      "id": "TC-006",
+      "suite_id": "SUITE-03",
+      "title": "Ссылка не действует на 31-й минуте",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "priority": "high",
+      "status": "ready",
+      "preconditions": [
+        "Получено письмо со ссылкой для сброса",
+        "Ссылка не использовалась"
+      ],
+      "steps": [
+        {
+          "action": "Перейти по ссылке через 31 минуту после её выдачи",
+          "expected_result": "Смена пароля недоступна. Текст сообщения уточняется (ISS-005)"
+        }
+      ],
+      "test_data": "время с момента выдачи ссылки: 31 минута",
+      "requirement_ids": [
+        "REQ-003"
+      ],
+      "open_issue_ids": [
+        "ISS-005"
+      ]
+    },
+    {
+      "id": "TC-007",
+      "suite_id": "SUITE-03",
+      "title": "Повторное использование ссылки после смены пароля",
+      "type": "negative",
+      "technique": "state_transition",
+      "priority": "high",
+      "status": "ready",
+      "preconditions": [
+        "По ссылке из письма пароль уже был успешно изменён",
+        "С момента выдачи ссылки прошло менее 30 минут"
+      ],
+      "steps": [
+        {
+          "action": "Повторно перейти по той же ссылке",
+          "expected_result": "Смена пароля недоступна. Текст сообщения уточняется (ISS-005)"
+        }
+      ],
+      "test_data": "",
+      "requirement_ids": [
+        "REQ-003"
+      ],
+      "open_issue_ids": [
+        "ISS-005"
+      ]
+    },
+    {
+      "id": "TC-008",
+      "suite_id": "SUITE-03",
+      "title": "Пароль допустимой длины с буквой и цифрой принимается",
+      "type": "positive",
+      "technique": "equivalence_partitioning",
+      "priority": "high",
+      "status": "ready",
+      "preconditions": [
+        "Открыта форма ввода нового пароля по действующей ссылке"
+      ],
+      "steps": [
+        {
+          "action": "Ввести пароль из 12 символов с буквами и цифрами и подтвердить",
+          "expected_result": "Пароль изменён"
+        }
+      ],
+      "test_data": "пароль: Passw0rdTest (12 символов)",
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "open_issue_ids": []
+    },
+    {
+      "id": "TC-009",
+      "suite_id": "SUITE-03",
+      "title": "Пароль из 8 символов принимается",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "priority": "medium",
+      "status": "ready",
+      "preconditions": [
+        "Открыта форма ввода нового пароля по действующей ссылке"
+      ],
+      "steps": [
+        {
+          "action": "Ввести пароль из 8 символов с буквой и цифрой и подтвердить",
+          "expected_result": "Пароль изменён"
+        }
+      ],
+      "test_data": "пароль: Abcdefg1 (8 символов)",
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "open_issue_ids": []
+    },
+    {
+      "id": "TC-010",
+      "suite_id": "SUITE-03",
+      "title": "Пароль из 64 символов принимается",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "priority": "medium",
+      "status": "ready",
+      "preconditions": [
+        "Открыта форма ввода нового пароля по действующей ссылке"
+      ],
+      "steps": [
+        {
+          "action": "Ввести пароль из 64 символов с буквой и цифрой и подтвердить",
+          "expected_result": "Пароль изменён"
+        }
+      ],
+      "test_data": "пароль: 63 буквы «a» и цифра 1 (64 символа)",
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "open_issue_ids": []
+    },
+    {
+      "id": "TC-011",
+      "suite_id": "SUITE-03",
+      "title": "Пароль из 7 символов не принимается",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "priority": "high",
+      "status": "ready",
+      "preconditions": [
+        "Открыта форма ввода нового пароля по действующей ссылке"
+      ],
+      "steps": [
+        {
+          "action": "Ввести пароль из 7 символов с буквой и цифрой и подтвердить",
+          "expected_result": "Пароль не изменён, показана ошибка проверки пароля"
+        }
+      ],
+      "test_data": "пароль: Abcdef1 (7 символов)",
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "open_issue_ids": []
+    },
+    {
+      "id": "TC-012",
+      "suite_id": "SUITE-03",
+      "title": "Пароль из 65 символов не принимается",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "priority": "medium",
+      "status": "ready",
+      "preconditions": [
+        "Открыта форма ввода нового пароля по действующей ссылке"
+      ],
+      "steps": [
+        {
+          "action": "Ввести пароль из 65 символов с буквой и цифрой и подтвердить",
+          "expected_result": "Пароль не изменён, показана ошибка проверки пароля"
+        }
+      ],
+      "test_data": "пароль: 64 буквы «a» и цифра 1 (65 символов)",
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "open_issue_ids": []
+    },
+    {
+      "id": "TC-013",
+      "suite_id": "SUITE-03",
+      "title": "Пароль без цифры не принимается",
+      "type": "negative",
+      "technique": "equivalence_partitioning",
+      "priority": "high",
+      "status": "ready",
+      "preconditions": [
+        "Открыта форма ввода нового пароля по действующей ссылке"
+      ],
+      "steps": [
+        {
+          "action": "Ввести пароль допустимой длины только из букв и подтвердить",
+          "expected_result": "Пароль не изменён, показана ошибка проверки пароля"
+        }
+      ],
+      "test_data": "пароль: PasswordTest",
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "open_issue_ids": []
+    },
+    {
+      "id": "TC-014",
+      "suite_id": "SUITE-03",
+      "title": "Пароль без буквы не принимается",
+      "type": "negative",
+      "technique": "equivalence_partitioning",
+      "priority": "high",
+      "status": "ready",
+      "preconditions": [
+        "Открыта форма ввода нового пароля по действующей ссылке"
+      ],
+      "steps": [
+        {
+          "action": "Ввести пароль допустимой длины только из цифр и подтвердить",
+          "expected_result": "Пароль не изменён, показана ошибка проверки пароля"
+        }
+      ],
+      "test_data": "пароль: 1234567890",
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "open_issue_ids": []
+    },
+    {
+      "id": "TC-015",
+      "suite_id": "SUITE-04",
+      "title": "Активные сессии завершаются после смены пароля",
+      "type": "positive",
+      "technique": "state_transition",
+      "priority": "high",
+      "status": "ready",
+      "preconditions": [
+        "Пользователь авторизован в двух браузерах",
+        "Получена действующая ссылка для сброса"
+      ],
+      "steps": [
+        {
+          "action": "В третьем браузере сменить пароль по ссылке",
+          "expected_result": "Пароль изменён"
+        },
+        {
+          "action": "В первом и втором браузере выполнить любое действие, требующее авторизации",
+          "expected_result": "В обоих браузерах сессия завершена, требуется вход"
+        }
+      ],
+      "test_data": "",
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "open_issue_ids": []
+    },
+    {
+      "id": "TC-016",
+      "suite_id": "SUITE-05",
+      "title": "Последний запрос в пределах лимита обрабатывается",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "priority": "medium",
+      "status": "needs_clarification",
+      "preconditions": [
+        "Существует учётная запись с тестовым email"
+      ],
+      "steps": [
+        {
+          "action": "Отправить запросы восстановления в количестве, равном лимиту",
+          "expected_result": "Последний запрос обработан, письмо отправлено. Значение лимита и период уточняются (ISS-003)"
+        }
+      ],
+      "test_data": "число запросов: значение лимита, не определено (ISS-003)",
+      "requirement_ids": [
+        "REQ-007"
+      ],
+      "open_issue_ids": [
+        "ISS-003"
+      ]
+    },
+    {
+      "id": "TC-017",
+      "suite_id": "SUITE-05",
+      "title": "Запрос сверх лимита отклоняется",
+      "type": "boundary",
+      "technique": "boundary_value_analysis",
+      "priority": "high",
+      "status": "needs_clarification",
+      "preconditions": [
+        "Существует учётная запись с тестовым email",
+        "Отправлено запросов восстановления: значение лимита"
+      ],
+      "steps": [
+        {
+          "action": "Отправить ещё один запрос восстановления",
+          "expected_result": "Требуется уточнение (ISS-003): поведение при превышении лимита"
+        }
+      ],
+      "test_data": "число запросов: лимит + 1, не определено (ISS-003)",
+      "requirement_ids": [
+        "REQ-007"
+      ],
+      "open_issue_ids": [
+        "ISS-003"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "requirement_id": "REQ-001",
+      "status": "covered",
+      "test_case_ids": [
+        "TC-001"
+      ],
+      "not_applicable": [
+        {
+          "type": "negative",
+          "reason": "Требование описывает наличие ссылки и переход, входных данных и запрещённых действий в нём нет."
+        },
+        {
+          "type": "boundary",
+          "reason": "В требовании нет числовых и временных ограничений."
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "status": "covered",
+      "test_case_ids": [
+        "TC-002",
+        "TC-003"
+      ],
+      "not_applicable": [
+        {
+          "type": "boundary",
+          "reason": "Требование не задаёт ограничений длины или формата email."
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "status": "covered",
+      "test_case_ids": [
+        "TC-004",
+        "TC-005",
+        "TC-006",
+        "TC-007"
+      ],
+      "not_applicable": []
+    },
+    {
+      "requirement_id": "REQ-004",
+      "status": "covered",
+      "test_case_ids": [
+        "TC-008",
+        "TC-009",
+        "TC-010",
+        "TC-011",
+        "TC-012",
+        "TC-013",
+        "TC-014"
+      ],
+      "not_applicable": []
+    },
+    {
+      "requirement_id": "REQ-005",
+      "status": "covered",
+      "test_case_ids": [
+        "TC-015"
+      ],
+      "not_applicable": [
+        {
+          "type": "negative",
+          "reason": "Требование не описывает поведение сессий при неуспешной смене пароля, ожидаемый результат взять неоткуда."
+        },
+        {
+          "type": "boundary",
+          "reason": "В требовании нет числовых и временных ограничений."
+        }
+      ]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "status": "excluded",
+      "test_case_ids": [],
+      "not_applicable": [],
+      "reason": "Требование нетестируемо: «быстро» не имеет числового значения (ISS-002)."
+    },
+    {
+      "requirement_id": "REQ-007",
+      "status": "partially_covered",
+      "test_case_ids": [
+        "TC-016",
+        "TC-017"
+      ],
+      "not_applicable": [],
+      "reason": "Значение лимита, период и поведение при превышении не определены (ISS-003). Кейсы созданы со статусом needs_clarification."
+    }
+  ],
+  "summary": {
+    "test_cases_total": 17,
+    "positive": 5,
+    "negative": 4,
+    "boundary": 8,
+    "needs_clarification": 3
+  }
+}

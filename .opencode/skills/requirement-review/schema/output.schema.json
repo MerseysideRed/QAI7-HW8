@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requirement-review/1.0.0",
+  "title": "Artifact: requirement-review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["artifact", "contract_version", "skill_version", "run_id", "created_at", "source", "requirements", "issues", "summary", "verdict"],
+  "properties": {
+    "artifact": { "const": "requirement-review" },
+    "contract_version": { "const": "1.0.0" },
+    "skill_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "page_id", "title", "version", "snapshot_path"],
+      "properties": {
+        "system": { "type": "string", "minLength": 1 },
+        "page_id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "snapshot_path": { "type": "string", "minLength": 1 }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "statement", "source_ref", "type", "testable", "status"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^REQ-\\d{3}$" },
+          "statement": { "type": "string", "minLength": 5 },
+          "source_ref": { "type": "string", "minLength": 1 },
+          "type": { "enum": ["functional", "non_functional", "business_rule", "constraint"] },
+          "testable": { "type": "boolean" },
+          "status": { "enum": ["clear", "has_issues", "blocked"] }
+        }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "category", "severity", "requirement_ids", "evidence", "description", "question"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^ISS-\\d{3}$" },
+          "category": { "enum": ["contradiction", "ambiguity", "incompleteness", "untestable"] },
+          "severity": { "enum": ["blocker", "major", "minor"] },
+          "requirement_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^REQ-\\d{3}$" },
+            "uniqueItems": true
+          },
+          "evidence": { "type": "string", "minLength": 3 },
+          "description": { "type": "string", "minLength": 10 },
+          "question": { "type": "string", "minLength": 5 },
+          "suggestion": { "type": "string" }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirements_total", "requirements_blocked", "issues_total", "blocker", "major", "minor"],
+      "properties": {
+        "requirements_total": { "type": "integer", "minimum": 1 },
+        "requirements_blocked": { "type": "integer", "minimum": 0 },
+        "issues_total": { "type": "integer", "minimum": 0 },
+        "blocker": { "type": "integer", "minimum": 0 },
+        "major": { "type": "integer", "minimum": 0 },
+        "minor": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "verdict": { "enum": ["pass", "pass_with_risks", "fail"] },
+    "scope_decision": {
+      "description": "Заполняется только по решению человека при вердикте fail",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "decided_by", "decided_at"],
+      "properties": {
+        "decision": { "enum": ["proceed_with_exclusions", "stop"] },
+        "decided_by": { "type": "string", "minLength": 1 },
+        "decided_at": { "type": "string", "minLength": 10 },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

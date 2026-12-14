@@ -1,0 +1,18 @@
+{
+  "system": "confluence",
+  "fetched_at": "2026-12-14T07:37:44Z",
+  "page_id": "65537",
+  "title": "Восстановление пароля",
+  "version": "3",
+  "url": "http://127.0.0.1:41295/wiki/spaces/QA/pages/65537",
+  "snapshot_path": "00-source-requirements.md",
+  "snapshot_sha256": "69c54b7857c5368ba149fa1770f84c5c0ebca506d5f851c7fb46f0f3250e00c9",
+  "pages": [
+    {
+      "page_id": "65537",
+      "title": "Восстановление пароля",
+      "version": "3",
+      "url": "http://127.0.0.1:41295/wiki/spaces/QA/pages/65537"
+    }
+  ]
+}

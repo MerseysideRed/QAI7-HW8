@@ -1,0 +1,191 @@
+{
+  "system": "qase",
+  "run_id": "demo-run",
+  "project": "DEMO",
+  "web_url": "https://app.qase.io",
+  "suites": {
+    "SUITE-01": {
+      "local_id": "SUITE-01",
+      "title": "Восстановление пароля",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 1,
+      "url": "https://app.qase.io/project/DEMO?suite=1"
+    },
+    "SUITE-02": {
+      "local_id": "SUITE-02",
+      "title": "Запрос восстановления",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 2,
+      "url": "https://app.qase.io/project/DEMO?suite=2"
+    },
+    "SUITE-03": {
+      "local_id": "SUITE-03",
+      "title": "Сброс пароля по ссылке",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 3,
+      "url": "https://app.qase.io/project/DEMO?suite=3"
+    },
+    "SUITE-04": {
+      "local_id": "SUITE-04",
+      "title": "Сессии после смены пароля",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 4,
+      "url": "https://app.qase.io/project/DEMO?suite=4"
+    },
+    "SUITE-05": {
+      "local_id": "SUITE-05",
+      "title": "Ограничение числа запросов",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 5,
+      "url": "https://app.qase.io/project/DEMO?suite=5"
+    }
+  },
+  "items": {
+    "TC-001": {
+      "local_id": "TC-001",
+      "title": "Переход к форме восстановления с экрана входа",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 1,
+      "url": "https://app.qase.io/case/DEMO-1"
+    },
+    "TC-002": {
+      "local_id": "TC-002",
+      "title": "Отправка письма на зарегистрированный email",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 2,
+      "url": "https://app.qase.io/case/DEMO-2"
+    },
+    "TC-003": {
+      "local_id": "TC-003",
+      "title": "Запрос восстановления для незарегистрированного email",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 3,
+      "url": "https://app.qase.io/case/DEMO-3"
+    },
+    "TC-004": {
+      "local_id": "TC-004",
+      "title": "Смена пароля по действующей ссылке",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "existing",
+      "id": 4,
+      "url": "https://app.qase.io/case/DEMO-4"
+    },
+    "TC-005": {
+      "local_id": "TC-005",
+      "title": "Ссылка действует на 29-й минуте",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 5,
+      "url": "https://app.qase.io/case/DEMO-5"
+    },
+    "TC-006": {
+      "local_id": "TC-006",
+      "title": "Ссылка не действует на 31-й минуте",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 6,
+      "url": "https://app.qase.io/case/DEMO-6"
+    },
+    "TC-007": {
+      "local_id": "TC-007",
+      "title": "Повторное использование ссылки после смены пароля",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 7,
+      "url": "https://app.qase.io/case/DEMO-7"
+    },
+    "TC-008": {
+      "local_id": "TC-008",
+      "title": "Пароль допустимой длины с буквой и цифрой принимается",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 8,
+      "url": "https://app.qase.io/case/DEMO-8"
+    },
+    "TC-009": {
+      "local_id": "TC-009",
+      "title": "Пароль из 8 символов принимается",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 9,
+      "url": "https://app.qase.io/case/DEMO-9"
+    },
+    "TC-010": {
+      "local_id": "TC-010",
+      "title": "Пароль из 64 символов принимается",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 10,
+      "url": "https://app.qase.io/case/DEMO-10"
+    },
+    "TC-011": {
+      "local_id": "TC-011",
+      "title": "Пароль из 7 символов не принимается",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 11,
+      "url": "https://app.qase.io/case/DEMO-11"
+    },
+    "TC-012": {
+      "local_id": "TC-012",
+      "title": "Пароль из 65 символов не принимается",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 12,
+      "url": "https://app.qase.io/case/DEMO-12"
+    },
+    "TC-013": {
+      "local_id": "TC-013",
+      "title": "Пароль без цифры не принимается",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 13,
+      "url": "https://app.qase.io/case/DEMO-13"
+    },
+    "TC-014": {
+      "local_id": "TC-014",
+      "title": "Пароль без буквы не принимается",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 14,
+      "url": "https://app.qase.io/case/DEMO-14"
+    },
+    "TC-015": {
+      "local_id": "TC-015",
+      "title": "Активные сессии завершаются после смены пароля",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 15,
+      "url": "https://app.qase.io/case/DEMO-15"
+    },
+    "TC-016": {
+      "local_id": "TC-016",
+      "title": "Последний запрос в пределах лимита обрабатывается",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 16,
+      "url": "https://app.qase.io/case/DEMO-16"
+    },
+    "TC-017": {
+      "local_id": "TC-017",
+      "title": "Запрос сверх лимита отклоняется",
+      "at": "2026-12-14T07:37:45Z",
+      "status": "created",
+      "id": 17,
+      "url": "https://app.qase.io/case/DEMO-17"
+    }
+  },
+  "approved_by": "demo-stand",
+  "approved_at": "2026-12-14T07:37:45Z",
+  "started_at": "2026-12-14T07:37:45Z",
+  "status": "success",
+  "finished_at": "2026-12-14T07:37:45Z"
+}

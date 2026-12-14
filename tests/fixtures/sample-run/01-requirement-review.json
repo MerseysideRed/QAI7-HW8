@@ -1,0 +1,80 @@
+{
+  "artifact": "requirement-review",
+  "contract_version": "1.0.0",
+  "skill_version": "1.0.0",
+  "run_id": "sample-run",
+  "created_at": "2026-12-07T10:00:00Z",
+  "source": {
+    "system": "confluence",
+    "page_id": "SAMPLE-PAGE",
+    "title": "Восстановление пароля",
+    "version": "3",
+    "snapshot_path": "00-source-requirements.md"
+  },
+  "requirements": [
+    { "id": "REQ-001", "statement": "На экране входа есть ссылка «Забыли пароль?», ведущая на форму восстановления.", "source_ref": "п. 1", "type": "functional", "testable": true, "status": "clear" },
+    { "id": "REQ-002", "statement": "Пользователь вводит email; если email зарегистрирован, система отправляет письмо со ссылкой для сброса пароля.", "source_ref": "п. 2", "type": "functional", "testable": true, "status": "has_issues" },
+    { "id": "REQ-003", "statement": "Ссылка для сброса действует 30 минут и может быть использована один раз.", "source_ref": "п. 3", "type": "business_rule", "testable": true, "status": "has_issues" },
+    { "id": "REQ-004", "statement": "Новый пароль содержит от 8 до 64 символов, минимум одну букву и одну цифру.", "source_ref": "п. 4", "type": "business_rule", "testable": true, "status": "has_issues" },
+    { "id": "REQ-005", "statement": "После успешной смены пароля все активные сессии пользователя завершаются.", "source_ref": "п. 5", "type": "functional", "testable": true, "status": "clear" },
+    { "id": "REQ-006", "statement": "Система должна быстро реагировать на запрос восстановления.", "source_ref": "п. 6", "type": "non_functional", "testable": false, "status": "has_issues" },
+    { "id": "REQ-007", "statement": "Количество запросов восстановления ограничено.", "source_ref": "п. 7", "type": "constraint", "testable": true, "status": "has_issues" }
+  ],
+  "issues": [
+    {
+      "id": "ISS-001",
+      "category": "incompleteness",
+      "severity": "major",
+      "requirement_ids": ["REQ-002"],
+      "evidence": "Если email зарегистрирован, система отправляет письмо со ссылкой для сброса пароля.",
+      "description": "Не описано поведение для незарегистрированного email и для email в неверном формате. От ответа зависит, можно ли через форму узнать, какие адреса зарегистрированы.",
+      "question": "Что видит пользователь, если введён незарегистрированный email, и что - если формат email неверный?",
+      "suggestion": "Показывать одинаковое сообщение для зарегистрированного и незарегистрированного email."
+    },
+    {
+      "id": "ISS-002",
+      "category": "ambiguity",
+      "severity": "major",
+      "requirement_ids": ["REQ-006"],
+      "evidence": "Система должна быстро реагировать на запрос восстановления.",
+      "description": "«Быстро» не имеет числового значения и не указано, что измеряется: ответ формы или доставка письма. Требование нельзя проверить.",
+      "question": "Какое максимальное время допустимо и для чего именно: ответа на отправку формы или доставки письма?"
+    },
+    {
+      "id": "ISS-003",
+      "category": "incompleteness",
+      "severity": "major",
+      "requirement_ids": ["REQ-007"],
+      "evidence": "Количество запросов восстановления ограничено.",
+      "description": "Не указаны значение лимита, период, объект ограничения (email, IP, аккаунт) и поведение при превышении. Граничные проверки и критерии приёмки определить нельзя.",
+      "question": "Сколько запросов, за какой период и на что считается лимит, и что происходит при его превышении?"
+    },
+    {
+      "id": "ISS-004",
+      "category": "incompleteness",
+      "severity": "minor",
+      "requirement_ids": ["REQ-004"],
+      "evidence": "Новый пароль: от 8 до 64 символов, минимум одна буква и одна цифра.",
+      "description": "Не указан допустимый набор символов: спецсимволы, пробелы, буквы не латинского алфавита.",
+      "question": "Какие символы допустимы в пароле помимо латинских букв и цифр?"
+    },
+    {
+      "id": "ISS-005",
+      "category": "incompleteness",
+      "severity": "minor",
+      "requirement_ids": ["REQ-003"],
+      "evidence": "Ссылка действует 30 минут и может быть использована один раз.",
+      "description": "Не описано, что видит пользователь при переходе по просроченной или уже использованной ссылке.",
+      "question": "Какое сообщение и какие действия доступны пользователю при переходе по недействительной ссылке?"
+    }
+  ],
+  "summary": {
+    "requirements_total": 7,
+    "requirements_blocked": 0,
+    "issues_total": 5,
+    "blocker": 0,
+    "major": 3,
+    "minor": 2
+  },
+  "verdict": "pass_with_risks"
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "qa-orchestrator",
+  "mcp": {
+    "confluence": {
+      "type": "local",
+      "command": ["python3", "integrations/qa_mcp_server.py", "--system", "confluence"],
+      "enabled": true,
+      "environment": {
+        "ATLASSIAN_BASE_URL": "{env:ATLASSIAN_BASE_URL}",
+        "ATLASSIAN_EMAIL": "{env:ATLASSIAN_EMAIL}",
+        "ATLASSIAN_API_TOKEN": "{env:ATLASSIAN_API_TOKEN}"
+      }
+    },
+    "jira": {
+      "type": "local",
+      "command": ["python3", "integrations/qa_mcp_server.py", "--system", "jira"],
+      "enabled": true,
+      "environment": {
+        "ATLASSIAN_BASE_URL": "{env:ATLASSIAN_BASE_URL}",
+        "ATLASSIAN_EMAIL": "{env:ATLASSIAN_EMAIL}",
+        "ATLASSIAN_API_TOKEN": "{env:ATLASSIAN_API_TOKEN}"
+      }
+    },
+    "qase": {
+      "type": "local",
+      "command": ["python3", "integrations/qa_mcp_server.py", "--system", "qase"],
+      "enabled": true,
+      "environment": {
+        "QASE_API_TOKEN": "{env:QASE_API_TOKEN}"
+      }
+    }
+  },
+  "permission": {
+    "confluence_*": "deny",
+    "jira_*": "deny",
+    "qase_*": "deny",
+    "webfetch": "deny",
+    "websearch": "deny"
+  }
+}
